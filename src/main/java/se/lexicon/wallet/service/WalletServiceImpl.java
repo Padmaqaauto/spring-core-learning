@@ -1,10 +1,12 @@
 package se.lexicon.wallet.service;
 
+import org.springframework.stereotype.Service;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.model.Wallet;
 
 import java.util.Optional;
 
+@Service
 public class WalletServiceImpl implements WalletService{
 
     private final WalletDao walletDao;

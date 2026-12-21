@@ -1,12 +1,12 @@
-## Spring Core Learning Project
+# Spring Core Learning Project
 
-### Project Description
+## Project Description
 
 A Java application developed to practise Spring Framework concepts through a Wallet management example.
 
-The project demonstrates how Spring helps manage Java objects and their dependencies using Inversion of Control (IoC) and Dependency Injection (DI).
+The project demonstrates how Spring helps manage Java objects and their dependencies using Inversion of Control (IoC), Dependency Injection (DI), Java-based configuration, and component scanning.
 
-### Technologies Used
+## Technologies Used
 
 - Java 25
 - Maven
@@ -15,55 +15,90 @@ The project demonstrates how Spring helps manage Java objects and their dependen
 - Git and GitHub
 - GitHub Actions
 
-### Features Implemented
+## Features Implemented
 
-#### 1. Wallet Model
-- Represents a wallet with an ID, owner and balance.
+### 1. Wallet Model
+
+- Represents a wallet with an ID, owner, and balance.
 - Supports depositing money.
 - Validates deposit amounts.
 
-#### 2. Wallet DAO Layer
+### 2. Wallet DAO Layer
+
 - Defines wallet data access operations through `WalletDao`.
 - Implements in-memory storage using `HashMap`.
+- Provides operations to save and find wallets by ID.
+- Uses `Optional` to represent wallets that may not exist.
 
-#### 3. Wallet Service Layer
-- Implements wallet business operations.
-- Uses constructor-based dependency injection.
-- Supports wallet creation, retrieval and deposits.
+### 3. Wallet Service Layer
 
-#### 4. Spring IoC Configuration
+- Implements wallet business operations through `WalletService`.
+- Uses constructor-based dependency injection to receive the DAO dependency.
+- Supports wallet creation, retrieval, and deposits.
+- Handles attempts to deposit money into a wallet that does not exist.
+
+### 4. Spring IoC Configuration
+
 - Uses Java-based configuration with `@Configuration`.
-- Registers beans using `@Bean`.
+- Initially registers beans explicitly using `@Bean`.
 - Uses `AnnotationConfigApplicationContext` to start the Spring container.
 - Retrieves managed objects using `getBean()`.
 - Demonstrates constructor dependency injection.
 - Demonstrates the default singleton bean scope.
 
-### Project Structure
+### 5. Spring Component Scanning
+
+- Uses `@ComponentScan` to scan the `se.lexicon.wallet` package.
+- Uses `@Repository` to identify and register `WalletDaoImpl` as a Spring bean.
+- Uses `@Service` to identify and register `WalletServiceImpl` as a Spring bean.
+- Allows Spring to discover and register components automatically.
+- Removes the need for explicit `@Bean` methods for the DAO and service implementations.
+- Demonstrates automatic constructor injection of `WalletDao` into `WalletServiceImpl`.
+
+## Project Structure
 
 ```text
-src/
-├── main/
-│   └── java/
-│       └── se/lexicon/wallet/
-│           ├── config/
-│           │   └── AppConfig.java
-│           ├── dao/
-│           ├── model/
-│           ├── service/
-│           └── Main.java
-└── test/
-    └── java/
-        └── se/lexicon/wallet/
-            ├── config/
-            │   └── SpringContextTest.java
-            └── service/
-                └── WalletServiceTest.java
+spring-core-learning/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── se/
+│   │   │       └── lexicon/
+│   │   │           └── wallet/
+│   │   │               ├── config/
+│   │   │               │   └── AppConfig.java
+│   │   │               ├── dao/
+│   │   │               │   ├── WalletDao.java
+│   │   │               │   └── WalletDaoImpl.java
+│   │   │               ├── model/
+│   │   │               │   └── Wallet.java
+│   │   │               ├── service/
+│   │   │               │   ├── WalletService.java
+│   │   │               │   └── WalletServiceImpl.java
+│   │   │               └── Main.java
+│   │   └── resources/
+│   └── test/
+│       └── java/
+│           └── se/
+│               └── lexicon/
+│                   └── wallet/
+│                       ├── config/
+│                       │   └── SpringContextTest.java
+│                       └── service/
+│                           └── WalletServiceTest.java
+├── .github/
+│   └── workflows/
+│       └── maven.yml
+├── .gitignore
+├── pom.xml
+└── README.md
 ```
 
-### Running the Application
+## Running the Application
 
 Run the application from IntelliJ IDEA by executing `Main.java`.
+
+The application creates a Spring application context, retrieves the `WalletService` bean, creates a wallet, and deposits money into it.
 
 Expected output:
 
@@ -71,21 +106,52 @@ Expected output:
 Wallet Balance: 150.0
 ```
 
-### Running Tests
+## Running Tests
 
-Execute the following Maven command:
+Execute the following Maven command from the project root directory:
 
 ```bash
 mvn clean verify
 ```
 
-The tests cover wallet service operations, Spring bean registration and singleton bean behaviour.
+The tests cover:
 
-### Spring Concepts Practised
+- Wallet creation and retrieval.
+- Wallet deposit operations.
+- Exception handling when a wallet does not exist.
+- Spring bean registration.
+- Singleton bean behaviour.
+
+## Spring Concepts Practised
 
 - Inversion of Control (IoC)
 - Dependency Injection (DI)
 - Spring Beans
 - ApplicationContext
 - Java-based Spring Configuration
+- `@Configuration`
+- `@Bean`
+- `@ComponentScan`
+- `@Repository`
+- `@Service`
+- Constructor Injection
 - Singleton Bean Scope
+- Component Scanning
+
+## Build and Continuous Integration
+
+The project uses GitHub Actions to automate Maven build verification.
+
+The workflow executes:
+
+```bash
+mvn clean verify
+```
+
+This helps ensure that the project compiles successfully and that automated tests pass when changes are pushed to GitHub or submitted through a pull request.
+
+## Learning Objectives
+
+The main objective of this project is to develop a practical understanding of Spring Framework fundamentals by implementing a Wallet management application step by step.
+
+The project will gradually expand as additional Spring Core and Spring Boot concepts are introduced and practised.
