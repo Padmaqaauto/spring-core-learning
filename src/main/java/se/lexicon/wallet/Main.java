@@ -4,12 +4,15 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import se.lexicon.wallet.config.AppConfig;
 import se.lexicon.wallet.model.Wallet;
 import se.lexicon.wallet.service.WalletService;
+import se.lexicon.wallet.lifecycle.BeanLifecycleDemo;
 
 public class Main {
 
     public static void main(String[] args){
         try (var context =
                 new AnnotationConfigApplicationContext(AppConfig.class)){
+
+            context.getBean(BeanLifecycleDemo.class);
 
             WalletService walletService = context.getBean(WalletService.class);
 
