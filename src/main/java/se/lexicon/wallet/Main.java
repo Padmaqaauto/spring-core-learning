@@ -8,7 +8,7 @@ import se.lexicon.wallet.lifecycle.BeanLifecycleDemo;
 
 public class Main {
 
-    public static void main(String[] args){
+    void main(){
         try (var context =
                 new AnnotationConfigApplicationContext(AppConfig.class)){
 
