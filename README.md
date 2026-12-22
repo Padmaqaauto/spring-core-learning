@@ -55,6 +55,27 @@ The project demonstrates how Spring helps manage Java objects and their dependen
 - Removes the need for explicit `@Bean` methods for the DAO and service implementations.
 - Demonstrates automatic constructor injection of `WalletDao` into `WalletServiceImpl`.
 
+### 6. Spring Bean Scopes
+
+Demonstrates the two fundamental Spring bean scopes:
+
+- **Singleton Scope:** Spring creates one shared bean instance per bean definition within the application context. This is the default scope.
+- **Prototype Scope:** Spring creates a new bean instance every time the bean is requested from the application context.
+
+**Implementation:**
+- `SingletonDemo` – A component using the default singleton scope.
+- `PrototypeDemo` – A component configured with `@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)`.
+
+**Tests:**
+- `SingletonScopeTest` – Verifies that repeated requests return the same object instance using `assertSame()`.
+- `PrototypeScopeTest` – Verifies that repeated requests return different object instances using `assertNotSame()`.
+
+**Spring Concepts Practised:**
+- Default singleton scope.
+- Prototype scope.
+- `@Scope` annotation.
+- Bean instance management and lifecycle differences.
+
 ## Project Structure
 
 ```text
