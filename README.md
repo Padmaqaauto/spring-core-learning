@@ -76,6 +76,29 @@ Demonstrates the two fundamental Spring bean scopes:
 - `@Scope` annotation.
 - Bean instance management and lifecycle differences.
 
+### 7. Spring Bean Lifecycle
+
+Demonstrates how Spring manages bean initialization and destruction.
+
+**Implemented concepts:**
+- `@PostConstruct`: Executes initialization logic after dependency injection.
+- `@PreDestroy`: Executes cleanup logic before a managed bean is destroyed.
+- `AnnotationConfigApplicationContext`: Manages the Spring application context.
+- `try-with-resources`: Ensures the Spring context is closed automatically.
+- Jakarta Annotations API: Provides the lifecycle annotations.
+
+**Implementation:**
+- `BeanLifecycleDemo`: Demonstrates initialization and destruction callbacks.
+- `BeanLifecycleTest`: Verifies bean initialization and destruction using JUnit assertions.
+
+**Dependency added:**
+- `jakarta.annotation:jakarta.annotation-api:3.0.0`
+
+**Verification:**
+- `mvn clean verify`
+- 8 tests passed, 0 failures, 0 errors, 0 skipped.
+
+
 ## Project Structure
 
 ```text
