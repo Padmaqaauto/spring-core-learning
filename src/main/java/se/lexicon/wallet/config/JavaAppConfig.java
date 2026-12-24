@@ -2,12 +2,14 @@ package se.lexicon.wallet.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.dao.WalletDaoImpl;
 import se.lexicon.wallet.service.WalletService;
 import se.lexicon.wallet.service.WalletServiceImpl;
 
 @Configuration
+@PropertySource("classpath:application.properties")
 public class JavaAppConfig {
 
     @Bean
@@ -16,7 +18,15 @@ public class JavaAppConfig {
     }
 
     @Bean
-    public WalletService walletService() {
-        return new WalletServiceImpl(walletDao());
+    public WalletService walletService(
+            WalletDao walletDao,
+            WalletLimitConfig walletLimitConfig
+    ) {
+        return new WalletServiceImpl(walletDao, walletLimitConfig);
+    }
+
+    @Bean
+    public WalletLimitConfig walletLimitConfig() {
+        return new WalletLimitConfig();
     }
 }

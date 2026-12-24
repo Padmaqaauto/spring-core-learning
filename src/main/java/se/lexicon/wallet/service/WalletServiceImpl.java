@@ -1,6 +1,7 @@
 package se.lexicon.wallet.service;
 
 import org.springframework.stereotype.Service;
+import se.lexicon.wallet.config.WalletLimitConfig;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.model.Wallet;
 
@@ -10,13 +11,25 @@ import java.util.Optional;
 public class WalletServiceImpl implements WalletService{
 
     private final WalletDao walletDao;
+    private final WalletLimitConfig walletLimitConfig;
 
-    public WalletServiceImpl(WalletDao walletDao) {
+    public WalletServiceImpl(WalletDao walletDao,
+                             WalletLimitConfig walletLimitConfig) {
         this.walletDao = walletDao;
+        this.walletLimitConfig = walletLimitConfig;
     }
 
     @Override
     public void createWallet(Wallet wallet) {
+
+        if(java.math.BigDecimal.valueOf(wallet.getBalance())
+                .compareTo(walletLimitConfig.getMinimumBalance()) < 0) {
+            throw new IllegalArgumentException(
+                    "Initial balance must be at least "
+                    + walletLimitConfig.getMinimumBalance()
+            );
+        }
+
         walletDao.save(wallet);
     }
 
@@ -30,6 +43,15 @@ public class WalletServiceImpl implements WalletService{
         Wallet wallet = walletDao.findById(id)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Wallet not found: " + id));
+
+        if(java.math.BigDecimal.valueOf(amount)
+                .compareTo(walletLimitConfig.getMaximumDeposit()) > 0) {
+
+            throw new IllegalArgumentException(
+                    "Deposit cannot exceed "
+                    + walletLimitConfig.getMaximumDeposit()
+            );
+        }
 
         wallet.deposit(amount);
         walletDao.save(wallet);

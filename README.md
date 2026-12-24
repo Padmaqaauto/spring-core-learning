@@ -4,7 +4,7 @@
 
 A Java application developed to practise Spring Framework concepts through a Wallet management example.
 
-The project demonstrates how Spring helps manage Java objects and their dependencies using Inversion of Control (IoC), Dependency Injection (DI), Java-based configuration, and component scanning.
+The project demonstrates how Spring helps manage Java objects and their dependencies using Inversion of Control (IoC), Dependency Injection (DI), Java-based configuration, component scanning, bean lifecycle management, and externalized configuration.
 
 ## Technologies Used
 
@@ -63,14 +63,17 @@ Demonstrates the two fundamental Spring bean scopes:
 - **Prototype Scope:** Spring creates a new bean instance every time the bean is requested from the application context.
 
 **Implementation:**
+
 - `SingletonDemo` – A component using the default singleton scope.
 - `PrototypeDemo` – A component configured with `@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)`.
 
 **Tests:**
+
 - `SingletonScopeTest` – Verifies that repeated requests return the same object instance using `assertSame()`.
 - `PrototypeScopeTest` – Verifies that repeated requests return different object instances using `assertNotSame()`.
 
 **Spring Concepts Practised:**
+
 - Default singleton scope.
 - Prototype scope.
 - `@Scope` annotation.
@@ -81,6 +84,7 @@ Demonstrates the two fundamental Spring bean scopes:
 Demonstrates how Spring manages bean initialization and destruction.
 
 **Implemented concepts:**
+
 - `@PostConstruct`: Executes initialization logic after dependency injection.
 - `@PreDestroy`: Executes cleanup logic before a managed bean is destroyed.
 - `AnnotationConfigApplicationContext`: Manages the Spring application context.
@@ -88,13 +92,16 @@ Demonstrates how Spring manages bean initialization and destruction.
 - Jakarta Annotations API: Provides the lifecycle annotations.
 
 **Implementation:**
+
 - `BeanLifecycleDemo`: Demonstrates initialization and destruction callbacks.
 - `BeanLifecycleTest`: Verifies bean initialization and destruction using JUnit assertions.
 
 **Dependency added:**
+
 - `jakarta.annotation:jakarta.annotation-api:3.0.0`
 
 **Verification:**
+
 - `mvn clean verify`
 - 8 tests passed, 0 failures, 0 errors, 0 skipped.
 
@@ -103,6 +110,7 @@ Demonstrates how Spring manages bean initialization and destruction.
 Demonstrates how Spring registers beans based on active application profiles.
 
 **Implemented concepts:**
+
 - `@Profile("dev")`: Registers a bean only when the development profile is active.
 - `@Profile("prod")`: Registers a bean only when the production profile is active.
 - `setActiveProfiles()`: Activates one or multiple Spring profiles.
@@ -110,11 +118,13 @@ Demonstrates how Spring registers beans based on active application profiles.
 - `getBeansOfType()`: Retrieves all registered beans of a specified type.
 
 **Implementation:**
+
 - `DevelopmentNotificationService`: Development-specific notification implementation.
 - `ProductionNotificationService`: Production-specific notification implementation.
 - `NotificationProfileTest`: Tests development, production, and multiple active profiles.
 
 **Verification:**
+
 - `mvn clean verify`
 - 11 tests passed, 0 failures, 0 errors, 0 skipped.
 
@@ -157,6 +167,91 @@ Implemented using `AnnotationAppConfig.java`.
 - Errors: 0
 - Build result: SUCCESS
 
+### 10. Externalized Configuration and Property Injection
+
+This section demonstrates how application settings can be stored outside Java classes and injected into Spring-managed beans.
+
+#### Externalized Configuration
+
+Implemented using `src/main/resources/application.properties`.
+
+```properties
+wallet.minimum.balance = 50.0
+wallet.maximum.deposit = 1000.0
+```
+
+The properties define two configurable wallet business limits:
+
+- Minimum initial wallet balance: `50.0`
+- Maximum deposit amount: `1000.0`
+
+#### Property Configuration
+
+Implemented using `WalletLimitConfig.java`.
+
+- `@Component` registers `WalletLimitConfig` as a Spring-managed bean.
+- `@Value("${wallet.minimum.balance}")` injects the configured minimum balance.
+- `@Value("${wallet.maximum.deposit}")` injects the configured maximum deposit.
+- `@PropertySource("classpath:application.properties")` loads the properties file into the Spring environment.
+
+Both `JavaAppConfig` and `AnnotationAppConfig` load the property source so their application contexts can resolve the configured values.
+
+#### Dependency Injection
+
+`WalletServiceImpl` receives two dependencies through constructor injection:
+
+- `WalletDao`: Handles wallet storage and retrieval.
+- `WalletLimitConfig`: Provides configurable business limits.
+
+The Java-based configuration supplies both dependencies when registering the `WalletService` bean.
+
+#### Business Validation
+
+The configured values are used by `WalletServiceImpl` to validate wallet operations.
+
+- **Minimum balance validation:** A wallet cannot be created with an initial balance below `50.0`.
+- **Maximum deposit validation:** A deposit cannot exceed `1000.0`.
+- A deposit equal to the maximum limit is accepted.
+- Existing validation against zero or negative deposits is preserved in the `Wallet` model.
+
+`BigDecimal.compareTo()` is used to compare monetary values without relying on `BigDecimal.equals()` scale-sensitive equality.
+
+#### Tests
+
+`JavaAppConfigTest` verifies that the properties are injected correctly.
+
+`WalletServiceTest` verifies:
+
+- Wallet creation and retrieval.
+- Deposit operations.
+- Exception handling when a wallet does not exist.
+- Rejection of an initial balance below the configured minimum.
+- Acceptance of an initial balance equal to the configured minimum.
+- Acceptance of a deposit equal to the configured maximum.
+- Rejection of a deposit above the configured maximum.
+- Preservation of the wallet balance when an excessive deposit is rejected.
+
+#### Key Concepts Learned
+
+- Externalized application configuration.
+- `application.properties`.
+- `@PropertySource`.
+- `@Value`.
+- `@Component`.
+- Constructor dependency injection.
+- Spring-managed configuration beans.
+- Business validation using configurable properties.
+- Testing Spring application contexts.
+
+#### Verification
+
+- Maven command: `mvn clean verify`
+- Tests run: 16
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build result: SUCCESS
+
 ## Project Structure
 
 ```text
@@ -168,7 +263,10 @@ spring-core-learning/
 │   │   │       └── lexicon/
 │   │   │           └── wallet/
 │   │   │               ├── config/
-│   │   │               │   └── AppConfig.java
+│   │   │               │   ├── AppConfig.java
+│   │   │               │   ├── JavaAppConfig.java
+│   │   │               │   ├── AnnotationAppConfig.java
+│   │   │               │   └── WalletLimitConfig.java
 │   │   │               ├── dao/
 │   │   │               │   ├── WalletDao.java
 │   │   │               │   └── WalletDaoImpl.java
@@ -179,13 +277,15 @@ spring-core-learning/
 │   │   │               │   └── WalletServiceImpl.java
 │   │   │               └── Main.java
 │   │   └── resources/
+│   │       └── application.properties
 │   └── test/
 │       └── java/
 │           └── se/
 │               └── lexicon/
 │                   └── wallet/
 │                       ├── config/
-│                       │   └── SpringContextTest.java
+│                       │   ├── SpringContextTest.java
+│                       │   └── JavaAppConfigTest.java
 │                       └── service/
 │                           └── WalletServiceTest.java
 ├── .github/
@@ -221,8 +321,12 @@ The tests cover:
 - Wallet creation and retrieval.
 - Wallet deposit operations.
 - Exception handling when a wallet does not exist.
+- Minimum wallet balance validation.
+- Maximum deposit validation.
 - Spring bean registration.
 - Singleton bean behaviour.
+- Bean lifecycle.
+- Spring configuration and property injection.
 
 ## Spring Concepts Practised
 
@@ -233,12 +337,20 @@ The tests cover:
 - Java-based Spring Configuration
 - `@Configuration`
 - `@Bean`
+- `@Component`
 - `@ComponentScan`
 - `@Repository`
 - `@Service`
+- `@Value`
+- `@PropertySource`
 - Constructor Injection
 - Singleton Bean Scope
-- Component Scanning
+- Prototype Bean Scope
+- Bean Lifecycle
+- Spring Profiles
+- Externalized Configuration
+- Property Injection
+- Business Validation
 
 ## Build and Continuous Integration
 
