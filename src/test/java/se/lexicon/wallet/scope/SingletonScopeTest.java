@@ -2,7 +2,7 @@ package se.lexicon.wallet.scope;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import se.lexicon.wallet.config.AppConfig;
+import se.lexicon.wallet.config.AnnotationAppConfig;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -12,7 +12,7 @@ class SingletonScopeTest {
     void shouldReturnSameSingletonBeanInstance() {
 
         try (var context =
-                     new AnnotationConfigApplicationContext(AppConfig.class)) {
+                     new AnnotationConfigApplicationContext(AnnotationAppConfig.class)) {
 
             SingletonDemo firstBean =
                     context.getBean(SingletonDemo.class);

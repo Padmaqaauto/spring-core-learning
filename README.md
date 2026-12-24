@@ -118,6 +118,44 @@ Demonstrates how Spring registers beans based on active application profiles.
 - `mvn clean verify`
 - 11 tests passed, 0 failures, 0 errors, 0 skipped.
 
+### 9. Spring Bean Configuration
+
+This section demonstrates two approaches to configuring Spring beans: Java-based configuration and annotation-based component scanning.
+
+#### Java-Based Configuration
+
+Implemented using `JavaAppConfig.java`.
+
+- `@Configuration` identifies the configuration class.
+- `@Bean` explicitly registers objects in the Spring IoC container.
+- Dependencies are provided through constructor injection.
+- DAO and service beans are configured explicitly.
+
+#### Annotation-Based Configuration
+
+Implemented using `AnnotationAppConfig.java`.
+
+- `@Configuration` identifies the configuration class.
+- `@ComponentScan` enables automatic component discovery.
+- `@Repository`, `@Service`, and `@Component` identify Spring-managed components.
+- `excludeFilters` prevents `JavaAppConfig` from being discovered during component scanning, avoiding duplicate bean definitions.
+
+#### Key Concepts Learned
+
+- Java-based Spring configuration.
+- Annotation-based Spring configuration.
+- Explicit bean registration using `@Bean`.
+- Automatic component discovery using `@ComponentScan`.
+- Constructor-based dependency injection.
+- Avoiding duplicate bean definitions.
+
+#### Verification
+
+- Maven command: `mvn clean verify`
+- Tests run: 11
+- Failures: 0
+- Errors: 0
+- Build result: SUCCESS
 
 ## Project Structure
 

@@ -2,7 +2,7 @@ package se.lexicon.wallet.notification;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import se.lexicon.wallet.config.AppConfig;
+import se.lexicon.wallet.config.AnnotationAppConfig;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,7 +16,7 @@ public class NotificationProfileTest {
 
             context.getEnvironment().setActiveProfiles("dev");
 
-            context.register(AppConfig.class);
+            context.register(AnnotationAppConfig.class);
 
             context.refresh();
 
@@ -39,7 +39,7 @@ public class NotificationProfileTest {
 
             context.getEnvironment().setActiveProfiles("prod");
 
-            context.register(AppConfig.class);
+            context.register(AnnotationAppConfig.class);
 
             context.refresh();
 
@@ -61,7 +61,7 @@ public class NotificationProfileTest {
 
             context.getEnvironment().setActiveProfiles("dev", "prod");
 
-            context.register(AppConfig.class);
+            context.register(AnnotationAppConfig.class);
 
             context.refresh();
 

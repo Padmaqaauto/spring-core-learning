@@ -1,12 +1,11 @@
 package se.lexicon.wallet;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import se.lexicon.wallet.config.AppConfig;
+import se.lexicon.wallet.config.AnnotationAppConfig;
 import se.lexicon.wallet.model.Wallet;
 import se.lexicon.wallet.notification.DevelopmentNotificationService;
 import se.lexicon.wallet.notification.ProductionNotificationService;
 import se.lexicon.wallet.service.WalletService;
-import se.lexicon.wallet.lifecycle.BeanLifecycleDemo;
 
 public class Main {
 
@@ -17,7 +16,7 @@ public class Main {
             context.getEnvironment().setActiveProfiles("dev", "prod");
 
             // Register Spring configuration
-            context.register(AppConfig.class);
+            context.register(AnnotationAppConfig.class);
 
             // Initialize Spring context
             context.refresh();
@@ -35,9 +34,6 @@ public class Main {
 
             productionBeans.values()
                     .forEach(ProductionNotificationService::sendNotification);
-
-            // Retrieve lifecycle bean
-            context.getBean(BeanLifecycleDemo.class);
 
             // Retrieve wallet service
             WalletService walletService =
