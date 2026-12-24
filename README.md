@@ -98,6 +98,26 @@ Demonstrates how Spring manages bean initialization and destruction.
 - `mvn clean verify`
 - 8 tests passed, 0 failures, 0 errors, 0 skipped.
 
+### 8. Spring Bean Profiles
+
+Demonstrates how Spring registers beans based on active application profiles.
+
+**Implemented concepts:**
+- `@Profile("dev")`: Registers a bean only when the development profile is active.
+- `@Profile("prod")`: Registers a bean only when the production profile is active.
+- `setActiveProfiles()`: Activates one or multiple Spring profiles.
+- `AnnotationConfigApplicationContext`: Creates and manages the Spring application context.
+- `getBeansOfType()`: Retrieves all registered beans of a specified type.
+
+**Implementation:**
+- `DevelopmentNotificationService`: Development-specific notification implementation.
+- `ProductionNotificationService`: Production-specific notification implementation.
+- `NotificationProfileTest`: Tests development, production, and multiple active profiles.
+
+**Verification:**
+- `mvn clean verify`
+- 11 tests passed, 0 failures, 0 errors, 0 skipped.
+
 
 ## Project Structure
 
