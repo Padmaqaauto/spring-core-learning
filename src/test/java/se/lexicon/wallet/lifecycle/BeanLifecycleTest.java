@@ -3,7 +3,7 @@ package se.lexicon.wallet.lifecycle;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import se.lexicon.wallet.config.AppConfig;
+import se.lexicon.wallet.config.AnnotationAppConfig;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,7 +15,7 @@ class BeanLifecycleTest {
         BeanLifecycleDemo bean;
 
         var context =
-                new AnnotationConfigApplicationContext(AppConfig.class);
+                new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
 
         try {
             bean = context.getBean(BeanLifecycleDemo.class);

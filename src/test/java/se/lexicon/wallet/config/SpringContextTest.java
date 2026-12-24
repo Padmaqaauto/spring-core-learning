@@ -13,7 +13,7 @@ class SpringContextTest {
     void shouldRegisterWalletBeans() {
 
         try (var context =
-                     new AnnotationConfigApplicationContext(AppConfig.class)) {
+                     new AnnotationConfigApplicationContext(AnnotationAppConfig.class)) {
 
             assertNotNull(context.getBean(WalletDao.class));
             assertNotNull(context.getBean(WalletService.class));
@@ -24,7 +24,7 @@ class SpringContextTest {
     void shouldReturnSameWalletDaoInstance() {
 
         try (var context =
-                     new AnnotationConfigApplicationContext(AppConfig.class)) {
+                     new AnnotationConfigApplicationContext(AnnotationAppConfig.class)) {
 
             WalletDao firstBean = context.getBean(WalletDao.class);
             WalletDao secondBean = context.getBean(WalletDao.class);
