@@ -13,7 +13,7 @@ public class Main {
     void main() {
         try (var context = new AnnotationConfigApplicationContext()) {
 
-            // Activate production profile
+            // Activate development and production profiles
             context.getEnvironment().setActiveProfiles("dev", "prod");
 
             // Register Spring configuration

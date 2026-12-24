@@ -3,6 +3,7 @@ package se.lexicon.wallet.notification;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import se.lexicon.wallet.config.AppConfig;
+import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,7 +25,7 @@ public class NotificationProfileTest {
             );
 
             assertThrows(
-                    org.springframework.beans.factory.NoSuchBeanDefinitionException.class,
+                    NoSuchBeanDefinitionException.class,
                     () -> context.getBean(ProductionNotificationService.class)
             );
         }
@@ -47,7 +48,7 @@ public class NotificationProfileTest {
             );
 
             assertThrows(
-                    org.springframework.beans.factory.NoSuchBeanDefinitionException.class,
+                    NoSuchBeanDefinitionException.class,
                     () -> context.getBean(DevelopmentNotificationService.class)
             );
         }
