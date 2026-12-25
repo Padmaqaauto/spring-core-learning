@@ -29,4 +29,20 @@ public class Wallet {
         }
         balance += amount;
     }
+
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                    "Withdrawal must be positive."
+            );
+        }
+
+        if (amount > balance) {
+            throw new IllegalArgumentException(
+                    "Insufficient wallet balance."
+            );
+        }
+
+        balance -= amount;
+    }
 }

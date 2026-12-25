@@ -11,4 +11,6 @@ public interface WalletService {
     Optional<Wallet> findWallet(Long id);
 
     void deposit(Long id, double amount);
+
+    void withdraw(Long id, double amount);
 }
