@@ -306,10 +306,18 @@ Implemented using `TransactionDao.java` and `TransactionDaoImpl.java`.
 - Date/time initialization.
 - Rejection of null and non-positive wallet IDs.
 - Rejection of a null transaction type.
-- Rejection of null, zero and negative transaction amounts.
+- Rejection of a null transaction amount.
+- Rejection of zero and negative transaction amounts.
 - Transaction ID assignment.
 - Rejection of empty or blank transaction IDs.
 - Prevention of transaction ID reassignment.
+
+`WalletTest` verifies:
+
+- Valid deposits increase the wallet balance.
+- Valid withdrawals decrease the wallet balance.
+- `NaN`, positive infinity, negative infinity, zero and negative amounts are rejected by deposits and withdrawals.
+- Rejected operations leave the wallet balance unchanged.
 
 `WalletServiceTest` verifies:
 
@@ -319,12 +327,11 @@ Implemented using `TransactionDao.java` and `TransactionDaoImpl.java`.
 - Rejection of zero or negative withdrawals.
 - Recording a `DEPOSIT` transaction after a successful deposit.
 - Recording a `WITHDRAW` transaction after a successful withdrawal.
-- Rejection of transactions for failed deposit or withdrawal operations.
 
 #### Verification
 
 - Maven command: `mvn clean verify`
-- Tests run: 28
+- Tests run: 33
 - Failures: 0
 - Errors: 0
 - Skipped: 0
@@ -380,7 +387,8 @@ spring-core-learning/
 │                       ├── lifecycle/
 │                       │   └── BeanLifecycleTest.java
 │                       ├── model/
-│                       │   └── TransactionTest.java
+│                       │   ├── TransactionTest.java
+│                       │   └── WalletTest.java
 │                       ├── notification/
 │                       │   └── NotificationProfileTest.java
 │                       ├── scope/
@@ -421,6 +429,7 @@ The tests cover:
 - Wallet creation and retrieval.
 - Wallet deposit operations.
 - Wallet withdrawal operations.
+- Wallet finite positive amount validation.
 - Transaction creation and validation.
 - Transaction ID assignment.
 - Deposit transaction recording.

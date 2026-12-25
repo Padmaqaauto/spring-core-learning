@@ -119,4 +119,15 @@ class TransactionTest {
         );
     }
 
+    @Test
+    void shouldRejectNullAmount() {
+        assertThrows(NullPointerException.class, () ->
+                new Transaction(
+                        1L,
+                        TransactionType.DEPOSIT,
+                        null
+                )
+        );
+    }
+
 }

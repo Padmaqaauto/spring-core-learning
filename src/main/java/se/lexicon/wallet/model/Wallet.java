@@ -24,16 +24,18 @@ public class Wallet {
     }
 
     public void deposit(double amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Deposit must be positive.");
+        if (!Double.isFinite(amount) || amount <= 0) {
+            throw new IllegalArgumentException(
+                    "Deposit amount must be a finite positive number."
+            );
         }
         balance += amount;
     }
 
     public void withdraw(double amount) {
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             throw new IllegalArgumentException(
-                    "Withdrawal must be positive."
+                    "Withdrawal amount must be a finite positive number."
             );
         }
 
