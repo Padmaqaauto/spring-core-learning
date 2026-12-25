@@ -252,6 +252,91 @@ The configured values are used by `WalletServiceImpl` to validate wallet operati
 - Skipped: 0
 - Build result: SUCCESS
 
+### 11. Wallet Transactions – Deposits, Withdrawals and Transaction History
+
+This section demonstrates how wallet deposits and withdrawals can be recorded as transaction history in memory.
+
+#### Transaction Model
+
+Implemented using `Transaction.java` and `TransactionType.java`.
+
+- `TransactionType` is a Java enum that supports `DEPOSIT` and `WITHDRAW`.
+- A transaction records a wallet ID, transaction type, amount, date/time and transaction ID.
+- `BigDecimal` represents monetary values.
+- `LocalDateTime` stores the transaction timestamp.
+- The transaction ID is generated as a UUID by the transaction DAO.
+- Transaction construction validates that the wallet ID is not null or non-positive, the transaction type is not null and the amount is positive.
+- The transaction ID can only be assigned once.
+
+#### Transaction DAO Layer
+
+Implemented using `TransactionDao.java` and `TransactionDaoImpl.java`.
+
+- `TransactionDaoImpl` stores transactions in a private `HashMap`.
+- The DAO provides `save()`, `findById()` and `findByWalletId()` operations.
+- `save()` assigns a UUID to the transaction and stores it in memory.
+- `findById()` uses `Optional` to represent whether a matching transaction exists.
+- `findByWalletId()` uses the Java Stream API to filter transactions for a wallet.
+- Transaction storage is in-memory and is not persisted to a database.
+
+#### Wallet Operations
+
+`WalletServiceImpl` provides deposit and withdrawal operations:
+
+- Deposits and withdrawals must use positive amounts.
+- The wallet model validates positive withdrawal amounts and ensures that the available balance is sufficient.
+- The wallet service validates that a deposit does not exceed the maximum deposit configured by `WalletLimitConfig`.
+- A successful deposit creates and records a `DEPOSIT` transaction.
+- A successful withdrawal creates and records a `WITHDRAW` transaction.
+- Failed withdrawals do not record a transaction.
+
+#### Spring Dependency Injection
+
+`WalletServiceImpl` receives `WalletDao`, `WalletLimitConfig` and `TransactionDao` through constructor injection.
+
+- `JavaAppConfig` explicitly registers `TransactionDaoImpl` as a transaction DAO bean using `@Bean`.
+- `AnnotationAppConfig` enables component scanning and discovers `TransactionDaoImpl` through `@Repository`.
+- The appropriate transaction DAO implementation is injected into `WalletServiceImpl`.
+
+#### Tests
+
+`TransactionTest` verifies:
+
+- Valid transaction creation.
+- Date/time initialization.
+- Rejection of null and non-positive wallet IDs.
+- Rejection of a null transaction type.
+- Rejection of a null transaction amount.
+- Rejection of zero and negative transaction amounts.
+- Transaction ID assignment.
+- Rejection of empty or blank transaction IDs.
+- Prevention of transaction ID reassignment.
+
+`WalletTest` verifies:
+
+- Valid deposits increase the wallet balance.
+- Valid withdrawals decrease the wallet balance.
+- `NaN`, positive infinity, negative infinity, zero and negative amounts are rejected by deposits and withdrawals.
+- Rejected operations leave the wallet balance unchanged.
+
+`WalletServiceTest` verifies:
+
+- Deposit operations.
+- Withdrawal operations.
+- Rejection of withdrawals above the available balance.
+- Rejection of zero or negative withdrawals.
+- Recording a `DEPOSIT` transaction after a successful deposit.
+- Recording a `WITHDRAW` transaction after a successful withdrawal.
+
+#### Verification
+
+- Maven command: `mvn clean verify`
+- Tests run: 33
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build result: SUCCESS
+
 ## Project Structure
 
 ```text
@@ -269,9 +354,22 @@ spring-core-learning/
 │   │   │               │   └── WalletLimitConfig.java
 │   │   │               ├── dao/
 │   │   │               │   ├── WalletDao.java
-│   │   │               │   └── WalletDaoImpl.java
+│   │   │               │   ├── TransactionDao.java
+│   │   │               │   ├── WalletDaoImpl.java
+│   │   │               │   └── impl/
+│   │   │               │       └── TransactionDaoImpl.java
+│   │   │               ├── lifecycle/
+│   │   │               │   └── BeanLifecycleDemo.java
 │   │   │               ├── model/
-│   │   │               │   └── Wallet.java
+│   │   │               │   ├── Wallet.java
+│   │   │               │   ├── Transaction.java
+│   │   │               │   └── TransactionType.java
+│   │   │               ├── notification/
+│   │   │               │   ├── DevelopmentNotificationService.java
+│   │   │               │   └── ProductionNotificationService.java
+│   │   │               ├── scope/
+│   │   │               │   ├── SingletonDemo.java
+│   │   │               │   └── PrototypeDemo.java
 │   │   │               ├── service/
 │   │   │               │   ├── WalletService.java
 │   │   │               │   └── WalletServiceImpl.java
@@ -286,6 +384,16 @@ spring-core-learning/
 │                       ├── config/
 │                       │   ├── SpringContextTest.java
 │                       │   └── JavaAppConfigTest.java
+│                       ├── lifecycle/
+│                       │   └── BeanLifecycleTest.java
+│                       ├── model/
+│                       │   ├── TransactionTest.java
+│                       │   └── WalletTest.java
+│                       ├── notification/
+│                       │   └── NotificationProfileTest.java
+│                       ├── scope/
+│                       │   ├── SingletonScopeTest.java
+│                       │   └── PrototypeScopeTest.java
 │                       └── service/
 │                           └── WalletServiceTest.java
 ├── .github/
@@ -300,7 +408,7 @@ spring-core-learning/
 
 Run the application from IntelliJ IDEA by executing `Main.java`.
 
-The application creates a Spring application context, retrieves the `WalletService` bean, creates a wallet, and deposits money into it.
+The application creates a Spring application context, retrieves the `WalletService` bean, and can create wallets and perform deposit and withdrawal operations. Successful deposits and withdrawals are recorded as transactions in memory.
 
 Expected output:
 
@@ -320,6 +428,12 @@ The tests cover:
 
 - Wallet creation and retrieval.
 - Wallet deposit operations.
+- Wallet withdrawal operations.
+- Wallet finite positive amount validation.
+- Transaction creation and validation.
+- Transaction ID assignment.
+- Deposit transaction recording.
+- Withdrawal transaction recording.
 - Exception handling when a wallet does not exist.
 - Minimum wallet balance validation.
 - Maximum deposit validation.
@@ -351,6 +465,14 @@ The tests cover:
 - Externalized Configuration
 - Property Injection
 - Business Validation
+- Java Enums
+- `BigDecimal`
+- `LocalDateTime`
+- UUID Generation
+- DAO Abstraction
+- In-Memory Transaction Storage
+- Java Stream API
+- Transaction Modelling
 
 ## Build and Continuous Integration
 

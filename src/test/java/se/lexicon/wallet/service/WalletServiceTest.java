@@ -6,7 +6,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import se.lexicon.wallet.config.JavaAppConfig;
+import se.lexicon.wallet.dao.TransactionDao;
+import se.lexicon.wallet.model.Transaction;
+import se.lexicon.wallet.model.TransactionType;
 import se.lexicon.wallet.model.Wallet;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,11 +19,13 @@ class WalletServiceTest {
 
     private WalletService walletService;
     private AnnotationConfigApplicationContext context;
+    private TransactionDao transactionDao;
 
     @BeforeEach
     void setUp() {
         context = new AnnotationConfigApplicationContext(JavaAppConfig.class);
         walletService = context.getBean(WalletService.class);
+        transactionDao = context.getBean(TransactionDao.class);
     }
 
     @AfterEach
@@ -90,5 +97,98 @@ class WalletServiceTest {
 
         assertEquals(100.0,
                 walletService.findWallet(5L).orElseThrow().getBalance());
+    }
+
+    @Test
+    void shouldRecordDepositTransaction() {
+        // Arrange: create a wallet
+        Wallet wallet = new Wallet(6L, "Alex", 100.0);
+        walletService.createWallet(wallet);
+
+        // Act: deposit money
+        walletService.deposit(6L, 200.0);
+
+        // Assert: verify transaction history
+        List<Transaction> transactions =
+                transactionDao.findByWalletId(6L);
+
+        assertEquals(1, transactions.size());
+
+        Transaction transaction = transactions.getFirst();
+
+        assertEquals(6L, transaction.getWalletId());
+        assertEquals(TransactionType.DEPOSIT, transaction.getType());
+        assertEquals(200.0,
+                transaction.getAmount().doubleValue());
+
+        assertNotNull(transaction.getTransactionId());
+        assertFalse(transaction.getTransactionId().isBlank());
+    }
+
+    @Test
+    void shouldWithdrawMoneyFromWallet() {
+        // Arrange
+        Wallet wallet = new Wallet(7L, "Alex", 500.0);
+        walletService.createWallet(wallet);
+
+        // Act
+        walletService.withdraw(7L, 150.0);
+
+        // Assert
+        Wallet updatedWallet = walletService.findWallet(7L).orElseThrow();
+
+        assertEquals(350.0, updatedWallet.getBalance());
+
+        List<Transaction> transactions =
+                transactionDao.findByWalletId(7L);
+
+        assertEquals(1, transactions.size());
+
+        Transaction transaction = transactions.getFirst();
+
+        assertEquals(TransactionType.WITHDRAW, transaction.getType());
+        assertEquals(150.0, transaction.getAmount().doubleValue());
+        assertNotNull(transaction.getTransactionId());
+    }
+
+    @Test
+    void shouldRejectWithdrawalAboveAvailableBalance() {
+        Wallet wallet = new Wallet(8L, "Alex", 100.0);
+        walletService.createWallet(wallet);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> walletService.withdraw(8L, 150.0)
+        );
+
+        assertEquals(
+                100.0,
+                walletService.findWallet(8L).orElseThrow().getBalance()
+        );
+
+        assertTrue(transactionDao.findByWalletId(8L).isEmpty());
+    }
+
+    @Test
+    void shouldRejectZeroOrNegativeWithdrawal() {
+        Wallet wallet = new Wallet(9L, "Alex", 100.0);
+        walletService.createWallet(wallet);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> walletService.withdraw(9L, 0.0)
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> walletService.withdraw(9L, -50.0)
+        );
+
+        assertEquals(
+                100.0,
+                walletService.findWallet(9L).orElseThrow().getBalance()
+        );
+
+        assertTrue(transactionDao.findByWalletId(9L).isEmpty());
     }
 }
