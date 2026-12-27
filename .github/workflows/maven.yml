@@ -26,3 +26,4 @@ jobs:
 
       - name: Build and verify
         run: mvn --batch-mode clean verify
+        working-directory: spring-core/wallet

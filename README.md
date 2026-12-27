@@ -1,21 +1,72 @@
-# Spring Core Learning Project
+# Spring Learning Repository
 
 ## Project Description
 
-A Java application developed to practise Spring Framework concepts through a Wallet management example.
+This repository collects independent Maven applications for learning Spring Framework and Spring Boot through progressively larger practical projects. Each application has its own build and dependencies; there is no parent multi-module Maven project.
 
-The project demonstrates how Spring helps manage Java objects and their dependencies using Inversion of Control (IoC), Dependency Injection (DI), Java-based configuration, component scanning, bean lifecycle management, and externalized configuration.
+The completed Spring Core Wallet application demonstrates how Spring manages Java objects and dependencies using Inversion of Control (IoC), Dependency Injection (DI), Java-based configuration, component scanning, bean lifecycle management, and externalized configuration.
 
 ## Technologies Used
 
-- Java 25
-- Maven
-- Spring Framework 7.1.0
-- JUnit 5
-- Git and GitHub
-- GitHub Actions
+- **Phase 1 – Spring Core: Wallet:** Java 25, Maven, Spring Framework 7.1.0, JUnit 5.
+- **Phase 2 – Spring Boot: User Profile:** Planned; technologies and dependencies will be selected when implementation begins.
+- **Phase 3 – Spring Boot: Event Management:** Planned; technologies and dependencies will be selected when implementation begins.
+- Git and GitHub; GitHub Actions for Wallet build verification.
 
-## Features Implemented
+## Learning Phases
+
+### Phase 1: Spring Core – Wallet — Completed
+
+The Wallet project is an in-memory wallet application. Its learning work covers the model, DAO and service layers, dependency injection, Spring configuration, component scanning, bean scopes and lifecycle, profiles, externalized properties, and deposit/withdrawal transaction history. See the implementation notes below for details.
+
+### Phase 2: Spring Boot – User Profile — Planned / Not started
+
+This will be an independent Spring Boot application for practising user-profile concepts. No application code or dependencies have been added.
+
+### Phase 3: Spring Boot – Event Management — Planned / Not started
+
+This will be an independent Spring Boot application for practising event-management concepts. No application code or dependencies have been added.
+
+## Repository Structure
+
+```text
+spring-core-learning/
+├── README.md
+├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── maven.yml
+├── spring-core/
+│   └── wallet/
+│       ├── pom.xml
+│       └── src/
+│           ├── main/
+│           │   ├── java/
+│           │   └── resources/
+│           └── test/
+│               └── java/
+└── spring-boot/
+    ├── user-profile/
+    │   ├── pom.xml
+    │   └── src/
+    │       ├── main/
+    │       │   ├── java/
+    │       │   └── resources/
+    │       └── test/
+    │           └── java/
+    └── event-management/
+        ├── pom.xml
+        └── src/
+            ├── main/
+            │   ├── java/
+            │   └── resources/
+            └── test/
+                └── java/
+```
+
+Each directory containing a `pom.xml` is built independently. Only the Wallet currently has application code and dependencies.
+
+## Wallet Implementation Notes
 
 ### 1. Wallet Model
 
@@ -337,76 +388,35 @@ Implemented using `TransactionDao.java` and `TransactionDaoImpl.java`.
 - Skipped: 0
 - Build result: SUCCESS
 
-## Project Structure
+## Wallet Source Layout
 
 ```text
-spring-core-learning/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── se/
-│   │   │       └── lexicon/
-│   │   │           └── wallet/
-│   │   │               ├── config/
-│   │   │               │   ├── AppConfig.java
-│   │   │               │   ├── JavaAppConfig.java
-│   │   │               │   ├── AnnotationAppConfig.java
-│   │   │               │   └── WalletLimitConfig.java
-│   │   │               ├── dao/
-│   │   │               │   ├── WalletDao.java
-│   │   │               │   ├── TransactionDao.java
-│   │   │               │   ├── WalletDaoImpl.java
-│   │   │               │   └── impl/
-│   │   │               │       └── TransactionDaoImpl.java
-│   │   │               ├── lifecycle/
-│   │   │               │   └── BeanLifecycleDemo.java
-│   │   │               ├── model/
-│   │   │               │   ├── Wallet.java
-│   │   │               │   ├── Transaction.java
-│   │   │               │   └── TransactionType.java
-│   │   │               ├── notification/
-│   │   │               │   ├── DevelopmentNotificationService.java
-│   │   │               │   └── ProductionNotificationService.java
-│   │   │               ├── scope/
-│   │   │               │   ├── SingletonDemo.java
-│   │   │               │   └── PrototypeDemo.java
-│   │   │               ├── service/
-│   │   │               │   ├── WalletService.java
-│   │   │               │   └── WalletServiceImpl.java
-│   │   │               └── Main.java
-│   │   └── resources/
-│   │       └── application.properties
-│   └── test/
-│       └── java/
-│           └── se/
-│               └── lexicon/
-│                   └── wallet/
-│                       ├── config/
-│                       │   ├── SpringContextTest.java
-│                       │   └── JavaAppConfigTest.java
-│                       ├── lifecycle/
-│                       │   └── BeanLifecycleTest.java
-│                       ├── model/
-│                       │   ├── TransactionTest.java
-│                       │   └── WalletTest.java
-│                       ├── notification/
-│                       │   └── NotificationProfileTest.java
-│                       ├── scope/
-│                       │   ├── SingletonScopeTest.java
-│                       │   └── PrototypeScopeTest.java
-│                       └── service/
-│                           └── WalletServiceTest.java
-├── .github/
-│   └── workflows/
-│       └── maven.yml
-├── .gitignore
+spring-core/wallet/
 ├── pom.xml
-└── README.md
+└── src/
+    ├── main/
+    │   ├── java/se/lexicon/wallet/
+    │   │   ├── config/       (Spring configuration)
+    │   │   ├── dao/          (Wallet and transaction DAOs)
+    │   │   ├── lifecycle/
+    │   │   ├── model/
+    │   │   ├── notification/
+    │   │   ├── scope/
+    │   │   ├── service/
+    │   │   └── Main.java
+    │   └── resources/application.properties
+    └── test/java/se/lexicon/wallet/
+        ├── config/
+        ├── lifecycle/
+        ├── model/
+        ├── notification/
+        ├── scope/
+        └── service/
 ```
 
 ## Running the Application
 
-Run the application from IntelliJ IDEA by executing `Main.java`.
+From the Wallet project directory (`spring-core/wallet/`), run the application from IntelliJ IDEA by executing `Main.java`.
 
 The application creates a Spring application context, retrieves the `WalletService` bean, and can create wallets and perform deposit and withdrawal operations. Successful deposits and withdrawals are recorded as transactions in memory.
 
@@ -416,9 +426,9 @@ Expected output:
 Wallet Balance: 150.0
 ```
 
-## Running Tests
+## Building and Testing the Wallet
 
-Execute the following Maven command from the project root directory:
+Run the following command from `spring-core/wallet/`:
 
 ```bash
 mvn clean verify
@@ -476,18 +486,19 @@ The tests cover:
 
 ## Build and Continuous Integration
 
-The project uses GitHub Actions to automate Maven build verification.
+The repository uses GitHub Actions to automate Maven verification of the Wallet project.
 
-The workflow executes:
+The workflow runs `mvn clean verify` from `spring-core/wallet/`:
 
-```bash
-mvn clean verify
-```
-
-This helps ensure that the project compiles successfully and that automated tests pass when changes are pushed to GitHub or submitted through a pull request.
+This checks that the Wallet compiles and its automated tests pass when changes are pushed or submitted through a pull request.
 
 ## Learning Objectives
 
-The main objective of this project is to develop a practical understanding of Spring Framework fundamentals by implementing a Wallet management application step by step.
+The repository develops practical Spring knowledge through independent projects, beginning with Spring Framework fundamentals and progressing to Spring Boot applications.
 
-The project will gradually expand as additional Spring Core and Spring Boot concepts are introduced and practised.
+## Future Learning Roadmap
+
+1. Complete and maintain the Spring Core Wallet learning project.
+2. Start the independent Spring Boot User Profile application.
+3. Start the independent Spring Boot Event Management application.
+4. Select and document technologies, dependencies, and learning outcomes as each planned phase begins.
